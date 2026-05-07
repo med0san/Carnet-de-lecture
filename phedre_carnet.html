@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carnet de lecture - Phèdre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a;
+      --card:rgba(255,255,255,.08);
+      --card2:rgba(255,255,255,.12);
+      --text:#f8fafc;
+      --muted:#cbd5e1;
+      --accent:#f59e0b;
+      --accent2:#38bdf8;
+      --line:rgba(255,255,255,.14);
+      --shadow:0 20px 60px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,.25), transparent 28%),
+        radial-gradient(circle at top right, rgba(245,158,11,.20), transparent 26%),
+        linear-gradient(180deg, #0f172a 0%, #111827 55%, #0b1120 100%);
+      min-height:100vh;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 70px}
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:42px 28px;
+      border:1px solid var(--line);
+      border-radius:28px;
+      background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(12px);
+      animation: fadeUp .8s ease both;
+    }
+    .hero::after{
+      content:'';
+      position:absolute;inset:auto -120px -120px auto;
+      width:260px;height:260px;border-radius:50%;
+      background:radial-gradient(circle, rgba(245,158,11,.35), transparent 70%);
+      filter:blur(10px);
+      animation:pulse 5s ease-in-out infinite;
+    }
+    .badge{
+      display:inline-flex;gap:10px;align-items:center;
+      padding:9px 14px;border-radius:999px;
+      background:rgba(255,255,255,.10);border:1px solid var(--line);
+      color:var(--muted);font-size:.92rem;
+    }
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px rgba(245,158,11,.75)}
+    h1{margin:18px 0 8px;font-size:clamp(2rem,4vw,3.8rem);line-height:1.05}
+    .sub{color:var(--muted);max-width:760px;font-size:1.03rem;line-height:1.8;margin:0}
+    .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:18px}
+    .card{
+      background:var(--card);border:1px solid var(--line);border-radius:22px;
+      padding:22px;box-shadow:var(--shadow);backdrop-filter: blur(10px);
+      transition:.25s ease; animation: fadeUp .8s ease both;
+    }
+    .card:hover{transform:translateY(-4px);background:var(--card2)}
+    .card h2{margin:0 0 12px;font-size:1.25rem}
+    .meta{display:grid;gap:10px;color:var(--muted);line-height:1.7}
+    .meta strong{color:var(--text)}
+    .tagrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .tag{padding:8px 12px;border-radius:999px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);color:#dff7ff;font-size:.92rem}
+    .section{margin-top:18px;display:grid;gap:18px}
+    .arr{display:grid;gap:14px}
+    .arr .item{padding:18px;border-radius:18px;background:rgba(15,23,42,.45);border:1px solid var(--line)}
+    .item h3{margin:0 0 8px;font-size:1.08rem}
+    .item p{margin:0;color:var(--muted);line-height:1.8}
+    .quote{margin-top:10px;padding:12px 14px;border-left:4px solid var(--accent);background:rgba(245,158,11,.09);border-radius:12px;color:#fff}
+    .footer{
+      margin-top:18px;padding:18px 22px;border-radius:18px;
+      background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted);line-height:1.8
+    }
+    .sign{margin-top:10px;color:#fff;font-weight:600}
+    .topnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .topnav a{color:#fff;text-decoration:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.06)}
+    .topnav a:hover{background:rgba(255,255,255,.12)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.08);opacity:.9}}
+    @media (max-width: 860px){.grid{grid-template-columns:1fr} .hero{padding:30px 20px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <span class="badge"><span class="dot"></span> Carnet de lecture interactif</span>
+      <h1>Phèdre<br>de Racine</h1>
+      <div class="topnav">
+        <a href="#page">Présentation</a>
+        <a href="#arrets">Arrêts de lecture</a>
+        <a href="#bilan">Bilan</a>
+      </div>
+    </section>
+
+    <div class="grid" id="page">
+      <section class="card">
+        <h2>Première page</h2>
+        <div class="meta">
+          <div><strong>Titre :</strong> Phèdre</div>
+          <div><strong>Auteur :</strong> Jean Racine</div>
+          <div><strong>Date :</strong> 1677</div>
+          <div><strong>Par :</strong> Mohamed Douazi, Seconde 10</div>
+        </div>
+        <div class="tagrow">
+          <span class="tag">Tragédie</span>
+          <span class="tag">Amour interdit</span>
+          <span class="tag">Culpabilité</span>
+          <span class="tag">Destin</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Pourquoi ce livre ?</h2>
+        <p class="sub" style="margin-top:0">J’ai choisi <em>Phèdre</em> parce que c’est une pièce connue et que l’histoire m’a paru intense. On sent vite qu’il y a des sentiments forts, des secrets et des tensions, donc ça donne envie de voir comment tout va finir.</p>
+      </section>
+    </div>
+
+    <section class="card section" id="arrets">
+      <h2>Arrêts de lecture</h2>
+      <div class="arr">
+        <div class="item">
+          <h3>Premier arrêt</h3>
+          <p>Au début, Phèdre est dans un très mauvais état. Elle est malade, troublée, et on comprend qu’elle cache quelque chose de lourd. Très vite, on apprend qu’elle aime Hippolyte, le fils de son mari, et que cet amour est interdit. Du coup, l’ambiance devient direct tendue et triste.</p>
+          <div class="quote">« Je le vis, je rougis, je pâlis à sa vue. »</div>
+        </div>
+        <div class="item">
+          <h3>Deuxième arrêt</h3>
+          <p>Ensuite, Phèdre avoue enfin son amour. C’est un passage important parce qu’elle ne peut plus garder ce secret. Elle essaie de lutter contre ce qu’elle ressent, mais c’est plus fort qu’elle. On voit aussi qu’Hippolyte reste droit et calme, ce qui rend tout encore plus compliqué.</p>
+          <div class="quote">« C’est Vénus tout entière à sa proie attachée. »</div>
+        </div>
+        <div class="item">
+          <h3>Troisième arrêt</h3>
+          <p>Quand Thésée revient, tout bascule. On le croyait mort, donc son retour change complètement la situation. Il ne comprend pas vraiment ce qui se passe et ça relance les tensions. À partir de là, les malentendus deviennent encore plus graves.</p>
+          <div class="quote">Le retour du père déclenche la catastrophe.</div>
+        </div>
+        <div class="item">
+          <h3>Dernier arrêt</h3>
+          <p>Vers la fin, tout s’effondre. Les mensonges, les accusations et les erreurs de jugement provoquent une vraie tragédie. Personne ne sort vraiment gagnant, et la fin laisse une impression très triste.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="bilan">
+      <h2>Bilan</h2>
+      <p class="sub" style="margin-top:0">J’ai trouvé cette pièce forte et assez dure, mais justement c’est ce qui la rend intéressante. Ce n’est pas une lecture facile, mais elle parle bien de sentiments compliqués, de culpabilité et de choses qu’on ne contrôle pas toujours. Franchement, c’est une œuvre marquante.</p>
+      <div class="footer">
+        <div><strong>Version réalisée pour :</strong> M. Rousset</div>
+        <div class="sign">Mohamed Douazi — Seconde 10</div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
